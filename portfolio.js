@@ -17,15 +17,15 @@ const studies = {
     resource: ['Read my thesis (PDF)', 'assets/Praneeth-Thesis.pdf']
   },
   'liquid-cooling-plate-design': {
-    question: 'In my first cold plate simulation, 53% of the water took the center channel. Could I spread the flow more evenly across all seven channels without making the pump work harder?',
-    method: 'I modeled the plate in Fusion 360 and compared three layouts in SU2. I kept the straight pockets as a baseline, added a triangular splitter to the inlet in one version, and tapered both end pockets in another. I ran each layout on three meshes with 25 °C water at 0.30 L/min. In Python, I used the simulated velocities to estimate how the straight channel section would cool a 50 W heat source.',
-    outcome: 'The splitter sent about 39% of the flow through each of the two channels beside the center. On the finest mesh, the center got less than 1% and pressure drop rose from 29.9 to 42.3 Pa. The exact split changed with mesh size, but the pressure penalty showed up on all three grids. Tapering the pockets changed peak base temperature by only 0.05 °C, less than the change from refining the mesh. I kept the simpler straight pockets as my baseline.',
+    question: 'In my first GPU cold plate simulation, the center channel carried 53% of the water. Each outer channel got just 5%. How could I get all seven closer to an equal share?',
+    method: 'I modeled the plate in Fusion 360 and compared four inlet layouts on three mesh sizes in SU2. A triangular splitter diverted the jet into two neighboring channels, and tapered pockets barely changed the split. For Rev 4C, I added seven slots just before the channel entrances. I narrowed the center slot to 0.70 mm and left the others 1.60 or 1.65 mm wide.',
+    outcome: 'At 0.30 L/min, the finest mesh predicted that each channel would carry 14.2–14.3% of the water. The tradeoff was a rise in pressure drop from 29.9 to 48.2 Pa. My Python model estimated a peak base temperature of 40.1 °C with the slots and 39.8 °C without them at 50 W. That difference was smaller than the change with mesh refinement. The slots balanced the flow, but I couldn’t establish a cooling benefit.',
     tools: 'Fusion 360, SU2, Python, NumPy, SciPy, Matplotlib',
     images: [
-      ['assets/work/liquid-cooling-plate-design-designs.png', 'Two variations on the same cold plate. The orange areas show the copper added to the inlet or to both end pockets.'],
-      ['assets/work/liquid-cooling-plate-design-results.png', 'Simulated flow at mid-depth and the share of water in each channel. The inlet is on the left. The thermal estimate covers the straight channels and excludes both end pockets.']
+      ['assets/work/liquid-cooling-plate-design-rev4c.webp', 'Rev 4C with the lid removed. Seven short slots feed the parallel channels. Rotate the model and inspect the inlet in the interactive comparison below.'],
+      ['assets/work/liquid-cooling-plate-design-slots.png', 'The narrower center slot restricts the most direct flow path. The chart compares simulated channel shares before and after adding the slots.']
     ],
-    resource: ['Compare all nine simulations', 'assets/liquid-cooling-plate-design.html']
+    resource: ['Explore the 3D model and all 12 runs', 'assets/liquid-cooling-plate-design.html?v=rev4c']
   },
   thermalbench: {
     question: 'In an open duct, air can pass right over a heat sink. How much cooling could I gain by steering more of it between the fins?',
