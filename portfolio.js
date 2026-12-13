@@ -16,6 +16,17 @@ const studies = {
     ],
     resource: ['Read my thesis (PDF)', 'assets/Praneeth-Thesis.pdf']
   },
+  looplab: {
+    question: 'In my first cold plate simulation, 53% of the water took the center channel. Could I spread the flow more evenly across all seven channels without making the pump work harder?',
+    method: 'I modeled the plate in Fusion 360 and compared three layouts in SU2. I kept the straight pockets as a baseline, added a triangular splitter to the inlet in one version, and tapered both end pockets in another. I ran each layout on three meshes with 25 °C water at 0.30 L/min. In Python, I used the simulated velocities to estimate how the straight channel section would cool a 50 W heat source.',
+    outcome: 'The splitter sent about 39% of the flow through each of the two channels beside the center. On the finest mesh, the center got less than 1% and pressure drop rose from 29.9 to 42.3 Pa. The exact split changed with mesh size, but the pressure penalty showed up on all three grids. Tapering the pockets changed peak base temperature by only 0.05 °C, less than the change from refining the mesh. I kept the simpler straight pockets as my baseline.',
+    tools: 'Fusion 360, SU2, Python, NumPy, SciPy, Matplotlib',
+    images: [
+      ['assets/work/looplab-designs.png', 'Two variations on the same cold plate. The orange areas show the copper added to the inlet or to both end pockets.'],
+      ['assets/work/looplab-results.png', 'Simulated flow at mid-depth and the share of water in each channel. The inlet is on the left. The thermal estimate covers the straight channels and excludes both end pockets.']
+    ],
+    resource: ['Compare all nine simulations', 'assets/looplab.html']
+  },
   thermalbench: {
     question: 'In an open duct, air can pass right over a heat sink. How much cooling could I gain by steering more of it between the fins?',
     method: 'I designed a duct around an 11-fin heat sink in Fusion 360. I compared the open duct with two removable baffles, one with a 31 mm opening and one with a 45 mm opening. I ran each design on three mesh sizes in SU2, then used the airflow fields in a Python thermal model with a 5 W heat load. I held inlet air at 20 °C and 0.12 m/s across all nine simulations.',
