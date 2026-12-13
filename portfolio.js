@@ -16,6 +16,17 @@ const studies = {
     ],
     resource: ['Read my thesis (PDF)', 'assets/Praneeth-Thesis.pdf']
   },
+  thermalbench: {
+    question: 'In an open duct, air can pass right over a heat sink. How much cooling could I gain by steering more of it between the fins?',
+    method: 'I designed a duct around an 11-fin heat sink in Fusion 360. I compared the open duct with two removable baffles, one with a 31 mm opening and one with a 45 mm opening. I ran each design on three mesh sizes in SU2, then used the airflow fields in a Python thermal model with a 5 W heat load. I held inlet air at 20 °C and 0.12 m/s across all nine simulations.',
+    outcome: 'On the finest mesh, the 31 mm opening directed 40% of the flow between the fins, compared with 24% for the 45 mm opening and 4% for the open duct. The smaller opening brought the predicted peak base temperature down from 36.6 °C to 32.6 °C, but nearly doubled the pressure drop. I’d test both inserts with the same fan next. The extra resistance could reduce how much air the fan actually moves.',
+    tools: 'Fusion 360, SU2, Python, NumPy, SciPy, Matplotlib',
+    images: [
+      ['assets/work/thermalbench-assembly.png', 'The removable baffle sits upstream of the heat sink. The fan and heater outlines show where the hardware would mount.'],
+      ['assets/work/thermalbench-results.png', 'Simulated air speed and temperature for all three designs. The middle column shows how much air passes through the fin channels halfway along the heat sink.']
+    ],
+    resource: ['Explore the CFD results', 'assets/thermalbench.html']
+  },
   uav: {
     video: {
       src: 'assets/media/uav-bench.mp4', poster: 'assets/media/uav-bench.webp',
