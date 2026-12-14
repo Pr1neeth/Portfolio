@@ -16,6 +16,17 @@ const studies = {
     ],
     resource: ['Read my thesis (PDF)', 'assets/Praneeth-Thesis.pdf']
   },
+  'ev-battery-enclosure': {
+    question: 'How much would a 4 mm aluminum floor bend under six battery modules, and where would the largest movement occur?',
+    method: 'I modeled the tray in Fusion 360 and added three hollow ribs underneath. To isolate the floor, I left the sidewalls out of the structural model and replaced each module with a downward pressure over its footprint. I checked the support reactions against the 882.9 N load, then compared four meshes.',
+    outcome: 'The outer bays moved the most. On the two finest meshes, maximum displacement changed from 0.244 to 0.234 mm, a 4.1% difference. Peak von Mises stress, however, rose 55%. I’d refine the mesh around that peak and compare stress at the same point before deciding whether to remove material.',
+    tools: 'Fusion 360, static structural FEA, Python',
+    images: [
+      ['assets/work/ev-assembly.webp', 'Exploded view of the six-module layout. The three ribs run across the underside of the tray.'],
+      ['assets/work/ev-movement-1.png', 'Fusion predicted the most movement in the two outer bays. The color scale shows total displacement in millimeters on the 402,641-element mesh.']
+    ],
+    resource: ['Rotate the assembly and compare all four meshes', 'assets/ev-battery-enclosure.html']
+  },
   'liquid-cooling-plate-design': {
     question: 'In my first GPU cold plate simulation, the center channel carried 53% of the water. Each outer channel got just 5%. How could I get all seven closer to an equal share?',
     method: 'I modeled the plate in Fusion 360 and compared four inlet layouts on three mesh sizes in SU2. A triangular splitter diverted the jet into two neighboring channels, and tapered pockets barely changed the split. For Rev 4C, I added seven slots just before the channel entrances. I narrowed the center slot to 0.70 mm and left the others 1.60 or 1.65 mm wide.',

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EV Battery Enclosure | Praneeth B Vijaykumar</title>
+<link rel="icon" href="orbit.svg">
+<style>
+@font-face{font-family:DM;src:url(fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}body{background:#f6f8fb;color:#122740;margin:0;font:16px/1.5 DM,system-ui,sans-serif}main{width:min(1170px,91%);margin:auto;padding:25px 0 55px}
+header,nav,.row,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,footer{padding:0 0 17px;border-bottom:1px solid #ccd7e1;font-size:14px}a{font-weight:650;color:#18567b;text-underline-offset:4px}
+h1,h2,h3,p,figure{margin:0}h1,h2{letter-spacing:-.045em;line-height:1.08}h1{font-size:clamp(37px,5vw,63px);margin:14px 0}h2{font-size:clamp(25px,3vw,36px);margin:8px 0 15px}h3{font-size:21px}p{color:#43556b;margin:9px 0 14px;max-width:76ch}
+small{font:650 12px/1.4 DM,sans-serif;color:#006968;letter-spacing:.1em;text-transform:uppercase}
+.intro{margin:32px 0;display:grid;grid-template-columns:.81fr 1.19fr;gap:4%;align-items:center}figure,article,.data{border:1px solid #d8e0e9;border-radius:18px;background:white;overflow:hidden}
+canvas,img{display:block;width:100%;height:auto}canvas{cursor:grab;touch-action:none;outline-offset:-4px}canvas:active{cursor:grabbing}
+nav{justify-content:flex-start;gap:5px;padding:12px 14px 0}button{font:600 14px DM,sans-serif;border:none;cursor:pointer;border-radius:7px;padding:8px 12px;background:#eef2f6;color:#18334c}button[aria-pressed=true]{color:white;background:#163651}button:hover{box-shadow:inset 0 0 0 1px #138089}
+figcaption{padding:12px 16px;color:#44566b;font-size:14px}
+dl{margin:20px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}dl div{border-top:2px solid #137c7a;padding-top:8px}dt{font-size:13px;color:#436079}dd{margin:0;font-size:clamp(19px,2vw,26px);font-weight:700}
+section{border-top:1px solid #ccd7e1;padding-top:26px;margin-top:30px}.results{display:grid;grid-template-columns:.97fr 1.13fr;gap:20px;align-items:start}.data{padding:14px 16px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}td,th{padding:11px 5px;border-bottom:1px solid #e4e9f0}th{font-size:13px;font-weight:600;color:#3e5369;line-height:1.3}td:first-child,th:first-child{text-align:left}tr.active{background:#e6f4f3}tr.active button{background:#096d69}td span{display:block;border-bottom:4px solid #128180;margin:4px 0 0 auto}td:last-child span{border-color:#c67a2c}
+.note{font-size:14px;margin:13px 0 4px}article{padding:22px}article p:last-child{margin-bottom:0}.end{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}footer{border:none;border-top:1px solid #ccd7e1;margin-top:28px;padding-top:20px}
+@media(max-width:900px){.intro,.results,.end{grid-template-columns:1fr;gap:16px}.intro{margin:24px 0}main{max-width:680px}.data{padding:10px}td,th{padding:9px 4px}th{font-size:12px}td{font-size:14px}button{padding:8px 10px}nav{padding:10px 10px 0}article{padding:17px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../#project-ev-battery-enclosure">← Praneeth B Vijaykumar</a><a href="ev-mesh-results.csv" download>Download results (CSV) ↓</a></header>
+<div class="intro">
+<div><small>Mechanical design &nbsp; / &nbsp; Static FEA</small>
+<h1>EV battery enclosure</h1>
+<p>I designed an aluminum tray for six battery modules and added three hollow ribs beneath the floor. I wanted to know where the floor would flex under the modules’ weight.</p>
+<dl><div><dt>Payload</dt><dd>90 kg</dd></div><div><dt>Floor thickness</dt><dd>4 mm</dd></div><div><dt>Peak motion</dt><dd>0.234 mm</dd></div></dl>
+<p>The largest movement occurred in the outer bays. The last mesh refinement changed peak displacement by 0.010 mm, but peak stress rose 55%. The stress peak is where I’d look next before removing material.</p>
+</div>
+<figure><canvas id="model" width="1296" height="800" tabindex="0" aria-label="Six-module CAD assembly. Drag or use arrow keys to rotate. Home restores the exploded view."></canvas>
+<nav aria-label="CAD views"><button data-view="explode">Exploded</button><button data-view="open">Assembled</button><button data-view="bottom">Underside</button></nav>
+<figcaption><span id="viewtext" aria-live="polite"></span> Drag or use the arrow keys to rotate.</figcaption></figure>
+</div>
+<section>
+<small>01 &nbsp; / &nbsp; Four Fusion 360 simulations</small>
+<h2>How sensitive were the results to mesh size?</h2>
+<p>I kept the load and supports fixed and varied the global mesh setting. Select a mesh to see its displacement plot. Each plot has its own color scale.</p>
+<div class="results">
+<div class="data">
+<table aria-label="Static FEA mesh comparison"><thead><tr><th>Mesh</th><th>Elements</th><th>Max. total<br>motion (mm)</th><th>Peak stress<br>(MPa)</th></tr></thead><tbody>
+<tr><td><button data-mesh="10">10%</button></td><td>24,862</td><td>0.102<span style="width:41.8%"></span></td><td>9.972<span style="width:43.9%"></span></td></tr>
+<tr><td><button data-mesh="5">5%</button></td><td>28,438</td><td>0.151<span style="width:61.9%"></span></td><td>8.159<span style="width:35.9%"></span></td></tr>
+<tr><td><button data-mesh="3">3%</button></td><td>53,198</td><td>0.244<span style="width:100%"></span></td><td>14.657<span style="width:64.5%"></span></td></tr>
+<tr><td><button data-mesh="1">1%</button></td><td>402,641</td><td>0.234<span style="width:95.9%"></span></td><td>22.718<span style="width:100%"></span></td></tr>
+</tbody></table>
+<p class="note">Mesh size is the percentage of model size reported by Fusion. Stress is the maximum von Mises value for each run. Bars compare values within each column.</p>
+</div>
+<figure><a href="work/ev-movement-1.png" id="full" target="_blank" rel="noopener"><img id="plot" src="work/ev-movement-1.png" alt="Total displacement in the 1% mesh"></a>
+<figcaption aria-live="polite"><strong id="reading"></strong> Open the image for the full legend.</figcaption></figure>
+</div>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; Model assumptions</small>
+<h2>From a loaded tray to a floor model</h2>
+<div class="end">
+<article><h3>How I applied the load</h3><p>I modeled the 840 × 600 mm plate and three bonded ribs as aluminum solids. I supported the perimeter vertically and restrained in-plane motion at the corners. I left out the walls and replaced each 15 kg module with 147.15 N distributed over its 180 × 240 mm footprint.</p><p>The baseline support reactions totaled 882.902 N vertically, within 0.002 N of the 882.9 N applied load. That check confirmed force balance for the baseline run.</p></article>
+<article><h3>What needs another check</h3><p>The last two meshes differed by 4.1% in maximum total displacement. The peak stress changed from 14.657 to 22.718 MPa, so I wouldn’t use that peak to size a thinner floor yet.</p><p>My next step is to locate the peak, refine the mesh around it and compare stress at the same nearby point. This study covers a static payload only. Vehicle mounts, impact loads and physical testing remain outside its scope.</p><a href="work/ev-stress.png" target="_blank" rel="noopener">View the finest-mesh stress plot ↗</a></article>
+</div>
+</section>
+<footer><a href="../#project-ev-battery-enclosure">← Back to portfolio</a><span>Praneeth B Vijaykumar &nbsp; / &nbsp; December 2026</span></footer>
+</main>
+<script src="ev-model.js"></script>
+<script>
+const options = document.querySelectorAll('[data-mesh]')
+function pick(button) {
+  const mesh=button.dataset.mesh
+  const row=button.closest('tr')
+  for(const option of options){
+    option.setAttribute('aria-pressed',String(button===option))
+    option.closest('tr').classList.toggle('active',button===option)
+  }
+  const plot=document.querySelector('#plot')
+  plot.src='work/ev-movement-'+mesh+'.png'
+  plot.alt='Total displacement in the '+mesh+'% mesh'
+  document.querySelector('#full').href=plot.src
+  document.querySelector('#reading').textContent=mesh+'% mesh · '+row.cells[2].textContent+' mm maximum total displacement.'
+}
+options.forEach(b=>b.addEventListener('click',()=>pick(b)))
+pick(options[3])
+</script>
+</body>
+</html>

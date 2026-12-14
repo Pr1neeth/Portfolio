@@ -1,0 +1,5 @@
+Fusion_model_based_size_pct,elements,nodes,max_total_displacement_mm,peak_von_Mises_MPa,displacement_change_pct,stress_change_pct
+10,24862,49057,0.102,9.972,,
+5,28438,55720,0.151,8.159,48.04,-18.18
+3,53198,106559,0.244,14.657,61.59,79.64
+1,402641,804196,0.234,22.718,-4.1,55.0
